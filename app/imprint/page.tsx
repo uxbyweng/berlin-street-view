@@ -30,10 +30,10 @@ export default function ImprintPage() {
                   Germany
                   <br />
                   <a
-                    href="mailto:info@weng.eu"
+                    href="mailto:info@berlin-street-view.de"
                     className="underline underline-offset-2"
                   >
-                    info@weng.eu
+                    info@berlin-street-view.de
                   </a>
                   <br />
                   VAT ID: DE418166191
@@ -156,10 +156,10 @@ export default function ImprintPage() {
               </p>
               <p className="mt-3">
                 <a
-                  href="mailto:info@weng.eu"
+                  href="mailto:info@berlin-street-view.de"
                   className="underline underline-offset-2"
                 >
-                  info@weng.eu
+                  info@berlin-street-view.de
                 </a>
               </p>
               <p className="mt-3">VAT ID: DE418166191</p>
