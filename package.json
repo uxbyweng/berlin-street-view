@@ -5,7 +5,7 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 2999",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -14,7 +14,7 @@
     "format:check": "prettier . --check"
   },
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "repository": {
     "type": "git",

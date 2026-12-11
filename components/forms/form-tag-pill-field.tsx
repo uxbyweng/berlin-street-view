@@ -2,7 +2,7 @@
 
 import {
   Controller,
-  type Control,
+  useFormContext,
   type FieldPath,
   type FieldValues,
 } from "react-hook-form";
@@ -20,16 +20,17 @@ import {
 type FormTagPillFieldProps<TFormValues extends FieldValues> = {
   name: FieldPath<TFormValues>;
   label: string;
-  control: Control<TFormValues>;
   description?: string;
 };
 
 export function FormTagPillField<TFormValues extends FieldValues>({
   name,
   label,
-  control,
   description = "Choose from the predefined tags.",
 }: FormTagPillFieldProps<TFormValues>) {
+  // control kommt aus dem FormProvider des Eltern-Formulars
+  const { control } = useFormContext<TFormValues>();
+
   return (
     <Controller
       name={name}

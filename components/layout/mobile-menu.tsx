@@ -191,6 +191,15 @@ export function MobileMenu() {
               >
                 Imprint
               </TextLink>
+              <span className="text-xs text-muted-foreground">|</span>
+              <TextLink
+                href="/privacy"
+                target="_self"
+                className="text-xs text-muted-foreground"
+                onClick={closeMenu}
+              >
+                Privacy
+              </TextLink>
             </div>
           </div>
         </div>

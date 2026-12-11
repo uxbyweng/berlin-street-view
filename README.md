@@ -1,6 +1,6 @@
 # BERLIN STREET VIEW
 
-BERLIN STREET VIEW is a mobile-first full-stack web application for discovering street art in Berlin in a visual, location-based way. Users can browse artworks, view details, explore locations on a map and save favorites. Admin users can create, edit, and delete artworks, including image upload with automatic EXIF GPS extraction and Cloudinary asset management. 
+BERLIN STREET VIEW is a mobile-first full-stack web application for discovering street art in Berlin in a visual, location-based way. Users can browse artworks, view details, explore locations on a map and save favorites. Admin users can create, edit, and delete artworks, including image upload with automatic EXIF GPS extraction and Cloudinary asset management.
 
 **Live App:** https://www.berlin-street-view.de/
 
@@ -40,37 +40,44 @@ The goal of this project is to build a clean, functional, and deployable full-st
 ## Tech Stack
 
 ### Frontend
+
 - Next.js 16
 - React 19
 - TypeScript
-- Tailwind CSS 
+- Tailwind CSS
 - shadcn/ui
 
 ### Backend / Data
+
 - Next.js App Router
 - Route Handlers
 - MongoDB Atlas
 - Mongoose
 
 ### Tooling
+
 - ESLint
 - Prettier
 - PostCSS
 
 ### Media Upload
+
 - Direct Cloudinary browser upload
 - Unsigned upload preset
 - Client-side EXIF GPS extraction
 - Asset cleanup on delete
 
 ### Map / Geo
+
 - mapcn
 - MapLibre GL
 
 ### Deployment
+
 - Vercel
 
 ## Authentication & Authorization
+
 - Public read access for artworks
 - Admin-only create, edit, and delete permissions
 - GitHub and Google OAuth via Auth.js
@@ -203,7 +210,7 @@ NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=
 NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET=
 
 # App URL
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_APP_URL=http://localhost:2999
 ```
 
 ### 4. Start development server
@@ -212,7 +219,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 npm run dev
 ```
 
-Open `http://localhost:3000` in the browser.
+Open `http://localhost:2999` in the browser.
 
 ## Roadmap
 
