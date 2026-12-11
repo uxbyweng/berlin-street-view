@@ -105,10 +105,10 @@ export default function PrivacyPage() {
                   Germany
                   <br />
                   <a
-                    href="mailto:info@weng.eu"
+                    href="mailto:info@berlin-street-view.de"
                     className="underline underline-offset-2"
                   >
-                    info@weng.eu
+                    info@berlin-street-view.de
                   </a>
                 </p>
               </PolicySection>
@@ -352,10 +352,10 @@ export default function PrivacyPage() {
               </p>
               <p className="mt-3">
                 <a
-                  href="mailto:info@weng.eu"
+                  href="mailto:info@berlin-street-view.de"
                   className="underline underline-offset-2"
                 >
-                  info@weng.eu
+                  info@berlin-street-view.de
                 </a>
               </p>
             </div>
