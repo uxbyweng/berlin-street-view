@@ -1,6 +1,6 @@
 import {
   Controller,
-  type Control,
+  useFormContext,
   type FieldPath,
   type FieldValues,
 } from "react-hook-form";
@@ -16,7 +16,6 @@ type FormTextareaFieldProps<TFormValues extends FieldValues> = {
   name: FieldPath<TFormValues>;
   label: string;
   rows: number;
-  control: Control<TFormValues>;
   placeholder?: string;
 };
 
@@ -24,9 +23,11 @@ export function FormTextareaField<TFormValues extends FieldValues>({
   name,
   label,
   rows,
-  control,
   placeholder,
 }: FormTextareaFieldProps<TFormValues>) {
+  // control kommt aus dem FormProvider des Eltern-Formulars
+  const { control } = useFormContext<TFormValues>();
+
   return (
     <Controller
       name={name}

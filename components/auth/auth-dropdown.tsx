@@ -100,6 +100,13 @@ export function AuthDropdown() {
             >
               Imprint
             </Link>
+            <Link
+              href="/privacy"
+              className="cursor-pointer text-sm transition-colors hover:text-pink-500 pb-3"
+              onClick={() => setIsOpen(false)}
+            >
+              Privacy
+            </Link>
 
             <Button
               type="button"

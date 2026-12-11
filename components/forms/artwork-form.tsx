@@ -4,28 +4,20 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod"; // Form Validierung
-import { Controller, useForm } from "react-hook-form";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { ArtworkImageUpload } from "@/components/forms/artwork-image-upload";
+import { ArtworkLocationFields } from "@/components/forms/artwork-location-fields";
 import {
   extractCoordinatesFromImage,
   uploadImageToCloudinary,
 } from "@/lib/cloudinary/client-upload";
-import { MapPicker } from "@/components/map/map-picker";
 import { FormTextField } from "@/components/forms/form-text-field";
 import { FormTextareaField } from "@/components/forms/form-textarea-field";
 import { FormTagPillField } from "@/components/forms/form-tag-pill-field";
 import { Button } from "@/components/ui/button";
-import { IconPencil } from "@tabler/icons-react";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import {
   ALLOWED_TAGS,
   type AllowedArtworkTag,
@@ -204,19 +196,6 @@ export function ArtworkForm({
     resolver: zodResolver(artworkSchema),
     defaultValues,
   });
-
-  // WATCHED VALUES
-  const watchedLatitudeValue = form.watch("latitude");
-  const watchedLongitudeValue = form.watch("longitude");
-  const watchedLatitude =
-    watchedLatitudeValue !== "" && !Number.isNaN(Number(watchedLatitudeValue))
-      ? Number(watchedLatitudeValue)
-      : undefined;
-
-  const watchedLongitude =
-    watchedLongitudeValue !== "" && !Number.isNaN(Number(watchedLongitudeValue))
-      ? Number(watchedLongitudeValue)
-      : undefined;
 
   // USEEFFECT
   useEffect(() => {
@@ -490,238 +469,128 @@ export function ArtworkForm({
   return (
     <Card className="w-full bg-background border-0">
       <CardContent>
-        <form id="artwork-form" onSubmit={form.handleSubmit(onSubmit)}>
-          <FieldGroup className="grid grid-cols-1 gap-10 lg:grid-cols-3">
-            {/* Left column */}
-            <div className="order-2 space-y-6 lg:order-1 lg:col-span-2">
-              <FormTextField
-                name="title"
-                label="Title"
-                control={form.control}
-                placeholder="e.g. Girl with Balloon"
-              />
-
-              <FormTextField
-                name="artist"
-                label="Artist"
-                control={form.control}
-                placeholder="e.g. Banksy"
-              />
-
-              <FormTextareaField
-                name="description"
-                label="Description"
-                rows={8}
-                control={form.control}
-                placeholder="Describe the artwork, context, or why it is interesting."
-              />
-
-              <FormTagPillField
-                name="tags"
-                label="Medium & Technique"
-                control={form.control}
-                description="Choose from the predefined tags."
-              />
-            </div>
-
-            {/* Right column */}
-            <div className="order-1 space-y-6 lg:order-2 lg:col-span-1">
-              <Field>
-                <FieldLabel className="text-xl">
-                  {mode === "edit" ? "Update Image" : "Upload Image"}
-                </FieldLabel>
-
-                <ArtworkImageUpload
-                  imagePreviewUrl={imagePreviewUrl}
-                  isUploadingImage={isUploadingImage}
-                  isSubmitting={isSubmitting}
-                  selectedFileName={selectedFileName}
-                  onFileSelect={handleImageSelection}
-                  statusMessage={imageStatusMessage}
-                  statusVariant={imageStatusVariant}
-                />
-              </Field>
-              {debugExifInfo ? (
-                <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3">
-                  <p className="mb-2 text-sm font-semibold text-amber-200">
-                    EXIF Debug
-                  </p>
-                  <pre className="overflow-x-auto whitespace-pre-wrap break-words text-xs text-amber-100">
-                    {JSON.stringify(debugExifInfo, null, 2)}
-                  </pre>
-                </div>
-              ) : null}
-
-              <Field>
-                <div className="flex items-center justify-between gap-3">
-                  <FieldLabel className="text-xl">Location</FieldLabel>
-
-                  {!areCoordinatesEditable && hasAutoExtractedCoordinates ? (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      className="h-8 px-2"
-                      onClick={() => setAreCoordinatesEditable(true)}
-                    >
-                      <IconPencil className="h-4 w-4" />
-                      <span className="ml-1 text-xs">Edit</span>
-                    </Button>
-                  ) : null}
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                  <Controller
-                    name="latitude"
-                    control={form.control}
-                    render={({ field, fieldState }) => (
-                      <div className="space-y-2">
-                        <FieldLabel
-                          htmlFor={field.name}
-                          className="hidden text-xs text-muted-foreground"
-                        >
-                          Latitude
-                        </FieldLabel>
-                        <Input
-                          {...field}
-                          id={field.name}
-                          type="text"
-                          value={field.value ?? ""}
-                          aria-invalid={fieldState.invalid}
-                          placeholder="Lat. e.g. 52.520008"
-                          disabled={!areCoordinatesEditable}
-                          className="bg-gray-800! text-lg!"
-                        />
-                        {fieldState.invalid && (
-                          <FieldError errors={[fieldState.error]} />
-                        )}
-                      </div>
-                    )}
-                  />
-
-                  <Controller
-                    name="longitude"
-                    control={form.control}
-                    render={({ field, fieldState }) => (
-                      <div className="space-y-2">
-                        <FieldLabel
-                          htmlFor={field.name}
-                          className="hidden text-xs text-muted-foreground"
-                        >
-                          Longitude
-                        </FieldLabel>
-                        <Input
-                          {...field}
-                          id={field.name}
-                          type="text"
-                          value={field.value ?? ""}
-                          aria-invalid={fieldState.invalid}
-                          placeholder="Long. e.g. 13.404954"
-                          disabled={!areCoordinatesEditable}
-                          className="bg-gray-800! text-lg!"
-                        />
-                        {fieldState.invalid && (
-                          <FieldError errors={[fieldState.error]} />
-                        )}
-                      </div>
-                    )}
-                  />
-                </div>
-
-                {!areCoordinatesEditable && hasAutoExtractedCoordinates ? (
-                  <FieldDescription className="text-base">
-                    Geo coordinates were extracted automatically from the
-                    uploaded image. Click Edit to adjust the location manually.
-                  </FieldDescription>
-                ) : (
-                  <FieldDescription className="text-base">
-                    Enter latitude and longitude manually or select a position
-                    on the map.
-                  </FieldDescription>
-                )}
-              </Field>
-
-              <Field>
-                <FieldLabel className="text-xl">Map</FieldLabel>
-
-                <MapPicker
-                  latitude={watchedLatitude}
-                  longitude={watchedLongitude}
-                  disabled={!areCoordinatesEditable}
-                  scrollZoom={areCoordinatesEditable}
-                  keyboard={!areCoordinatesEditable}
-                  onChange={({ lat, lng }) => {
-                    form.setValue("latitude", lat.toFixed(6), {
-                      shouldValidate: true,
-                      shouldDirty: true,
-                    });
-
-                    form.setValue("longitude", lng.toFixed(6), {
-                      shouldValidate: true,
-                      shouldDirty: true,
-                    });
-                  }}
+        {/* Das komplette useForm-Objekt in den Context legen, damit Kind-Komponenten
+            control/setValue per useFormContext holen statt als Props */}
+        <FormProvider {...form}>
+          <form id="artwork-form" onSubmit={form.handleSubmit(onSubmit)}>
+            <FieldGroup className="grid grid-cols-1 gap-10 lg:grid-cols-3">
+              {/* Left column */}
+              {/* Generic explizit angeben: Ohne control-Prop kann TypeScript den
+                Formular-Typ nicht ableiten und würde jeden Feldnamen akzeptieren */}
+              <div className="order-2 space-y-6 lg:order-1 lg:col-span-2">
+                <FormTextField<ArtworkInput>
+                  name="title"
+                  label="Title"
+                  placeholder="e.g. Girl with Balloon"
                 />
 
-                <FieldDescription className="text-base">
-                  {areCoordinatesEditable
-                    ? "Tap or click on the map to select a location."
-                    : "Map location is currently locked because coordinates were extracted automatically from the image."}
-                </FieldDescription>
-              </Field>
-            </div>
-          </FieldGroup>
+                <FormTextField<ArtworkInput>
+                  name="artist"
+                  label="Artist"
+                  placeholder="e.g. Banksy"
+                />
 
-          {/* Hidden fields */}
-          <Controller
-            name="imageUrl"
-            control={form.control}
-            render={({ field }) => <input type="hidden" {...field} />}
-          />
+                <FormTextareaField<ArtworkInput>
+                  name="description"
+                  label="Description"
+                  rows={8}
+                  placeholder="Describe the artwork, context, or why it is interesting."
+                />
 
-          <Controller
-            name="cloudinaryPublicId"
-            control={form.control}
-            render={({ field }) => <input type="hidden" {...field} />}
-          />
+                <FormTagPillField<ArtworkInput>
+                  name="tags"
+                  label="Medium & Technique"
+                  description="Choose from the predefined tags."
+                />
+              </div>
 
-          {/* Bottom actions */}
-          <div className="flex items-center justify-between gap-3 pt-8">
-            <div className="flex items-center gap-3">
+              {/* Right column */}
+              <div className="order-1 space-y-6 lg:order-2 lg:col-span-1">
+                <Field>
+                  <FieldLabel className="text-xl">
+                    {mode === "edit" ? "Update Image" : "Upload Image"}
+                  </FieldLabel>
+
+                  <ArtworkImageUpload
+                    imagePreviewUrl={imagePreviewUrl}
+                    isUploadingImage={isUploadingImage}
+                    isSubmitting={isSubmitting}
+                    selectedFileName={selectedFileName}
+                    onFileSelect={handleImageSelection}
+                    statusMessage={imageStatusMessage}
+                    statusVariant={imageStatusVariant}
+                  />
+                </Field>
+                {debugExifInfo ? (
+                  <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3">
+                    <p className="mb-2 text-sm font-semibold text-amber-200">
+                      EXIF Debug
+                    </p>
+                    <pre className="overflow-x-auto whitespace-pre-wrap break-words text-xs text-amber-100">
+                      {JSON.stringify(debugExifInfo, null, 2)}
+                    </pre>
+                  </div>
+                ) : null}
+
+                <ArtworkLocationFields
+                  isEditable={areCoordinatesEditable}
+                  showEditButton={
+                    !areCoordinatesEditable && hasAutoExtractedCoordinates
+                  }
+                  onEditClick={() => setAreCoordinatesEditable(true)}
+                />
+              </div>
+            </FieldGroup>
+
+            {/* Hidden fields – Controller holt sich control aus dem FormProvider */}
+            <Controller<ArtworkInput, "imageUrl", ArtworkValues>
+              name="imageUrl"
+              render={({ field }) => <input type="hidden" {...field} />}
+            />
+
+            <Controller<ArtworkInput, "cloudinaryPublicId", ArtworkValues>
+              name="cloudinaryPublicId"
+              render={({ field }) => <input type="hidden" {...field} />}
+            />
+
+            {/* Bottom actions */}
+            <div className="flex items-center justify-between gap-3 pt-8">
+              <div className="flex items-center gap-3">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => router.back()}
+                  disabled={isSubmitting}
+                  className="cursor-pointer"
+                >
+                  Cancel
+                </Button>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleReset}
+                  disabled={isSubmitting}
+                  className="cursor-pointer"
+                >
+                  Reset
+                </Button>
+              </div>
+
               <Button
-                type="button"
-                variant="outline"
-                onClick={() => router.back()}
+                type="submit"
                 disabled={isSubmitting}
                 className="cursor-pointer"
               >
-                Cancel
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                onClick={handleReset}
-                disabled={isSubmitting}
-                className="cursor-pointer"
-              >
-                Reset
+                {isSubmitting
+                  ? "Saving..."
+                  : mode === "edit"
+                    ? "Save changes"
+                    : "Save artwork"}
               </Button>
             </div>
-
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="cursor-pointer"
-            >
-              {isSubmitting
-                ? "Saving..."
-                : mode === "edit"
-                  ? "Save changes"
-                  : "Save artwork"}
-            </Button>
-          </div>
-        </form>
+          </form>
+        </FormProvider>
       </CardContent>
     </Card>
   );
